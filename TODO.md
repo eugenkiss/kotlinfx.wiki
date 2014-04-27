@@ -1,21 +1,23 @@
+   [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
+
 ### More Functionality
 
 The library currently contains only as much functionality as is needed to make the few examples
-int the kotlinfx-demos subproject look good. Naturally, there is much functionality still to add. 
+int the [kotlinfx-demos] subproject look good. Naturally, there is much functionality still to add. 
 
 
 ### More Examples
 
-In the [kotlinfx-demos](TODO) subproject I actually don't want to have too many examples. 
+In the [kotlinfx-demos] subproject I actually don't want to have too many examples. 
 I want to keep the demos clear and succinct. As KotlinFX is a layer on top of JavaFX that
 is not too alien from JavaFX it is often obious how a particular JavaFX example would
 look in KotlinFX so it does not make sense to just have a lot of examples just because. 
 A good example shows particular benefits of KotlinFX over pure Kotlin+JavaFX or it is a 
 reimplementation of a (widespread) tutorial (e.g. from JavaFX docs or an interesting example from ScalaFX/GroovyFX) and it does not repeat essentially another example that already exists as a demo.
-Still, currently there are far too few examples in the kotlinfx-demos subproject.    
+Still, currently there are far too few examples in the [kotlinfx-demos] subproject.    
 
-Of course, I'm more than happy to see a lot of examples outside of the kotlinfx-demos 
-subprojects in separate repository like it is done for ScalaFX with [ProScalaFX](https://github.com/jpsacha/ProScalaFX) or [ScalaFX Ensemble](https://github.com/scalafx/scalafx-ensemble). 
+Of course, I'm more than happy to see a lot of examples outside of the [kotlinfx-demos]
+subproject in separate repositories like it is done for ScalaFX with [ProScalaFX](https://github.com/jpsacha/ProScalaFX) or [ScalaFX Ensemble](https://github.com/scalafx/scalafx-ensemble). 
 If you do this then please add a link to the wiki!
 
 
