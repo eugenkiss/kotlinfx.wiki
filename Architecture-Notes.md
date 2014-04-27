@@ -23,3 +23,45 @@ val button2 = Button("I do something!") {
   setOnAction { println("something") }
 }
 ```
+
+The builders for panes are slightly more complicated. There is a trait `K` that extends the class `Pane` and defines some useful operators:
+
+```kotlin
+trait K : Pane {
+    fun Node.plus(): Node {
+        getChildren().add(this)
+        return this
+    }
+    fun Node.plus(node: Node): Node {
+        getChildren().add(node)
+        return node
+    }
+}
+```
+
+And then a concrete builder is defined as follows:
+
+```kotlin
+public fun HBox(
+spacing: Double = 0.0,
+padding: JInsets = Insets(0.0),
+f: HBoxK.() -> Unit): HBox {
+    val hbox = HBoxK()
+    hbox.spacing = spacing
+    hbox.padding = padding
+    hbox.f()
+    return hbox
+}
+class HBoxK : HBox(), K
+```
+
+Which results in a usage like:
+
+```kotlin
+HBox(spacing=10.0, padding=Insets(10.0)) {
+    + TextField() + Label("Celsius =") + TextField() + Label("Fahrenheit")
+}
+```
+
+By using the trait `K` this way I only have to define the + operator once in the
+trait instead of in each concrete `Pane` subclass like `HBoxK`.
