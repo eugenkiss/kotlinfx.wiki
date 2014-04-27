@@ -52,4 +52,4 @@ integration for JavaFX 8.
 
 I would be glad to hear suggestions for improvements. Contributers are welcome!
 
-See the [Architecture] and [TODO] page for more information about this project.
+See the [[Architecture]] and [[TODO]] page for more information about this project.
