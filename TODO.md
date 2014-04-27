@@ -37,6 +37,8 @@ It would be cool if KotlinFX provided a type-assisted CSS DSL.
 I suspect a lot of layer code could be generated instead of manually specified in particular
 the extension properties.
 
+TODO: This could help: https://github.com/JetBrains/kotlin/tree/master/libraries/stdlib
+
 
 ### Gradle and Packaging
 
