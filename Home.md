@@ -1,6 +1,6 @@
 # KotlinFX
 
-KotlinFX is a layer on top of JavaFX 8 in the same vein as [ScalaFX](https://code.google.com/p/scalafx/) and [GroovyFX](http://groovyfx.org/) are.
+KotlinFX is a layer on top of [JavaFX 8](http://www.oracle.com/technetwork/java/javase/overview/javafx-overview-2158620.html) in the same vein as [ScalaFX](https://code.google.com/p/scalafx/) and [GroovyFX](http://groovyfx.org/) are.
 
 The main benefits that KotlinFX provides over pure Kotlin for JavaFX 8 are UI
 builders, extension properties and bindings. The builders allow you to define
