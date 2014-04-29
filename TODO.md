@@ -45,6 +45,8 @@ TODO: This could help: https://github.com/JetBrains/kotlin/tree/master/libraries
 It'd be great if someday people could just add a dependency to their `build.gradle` file
 in order to use KotlinFX. Currently, this is not possible.
 
+TODO: http://blog.kaltepoth.de/posts/2010/09/06/github-maven-repositories.html
+
 
 ### Documentation Reuse
 
