@@ -20,6 +20,8 @@ Of course, I'm more than happy to see a lot of examples outside of the [kotlinfx
 subproject in separate repositories like it is done for ScalaFX with [ProScalaFX](https://github.com/jpsacha/ProScalaFX) or [ScalaFX Ensemble](https://github.com/scalafx/scalafx-ensemble). 
 If you do this then please add a link to the wiki!
 
+[KotlinFX Ensemble](https://github.com/eugenkiss/kotlinfx-ensemble) could use some help!
+
 
 ### Animation DSL
 
