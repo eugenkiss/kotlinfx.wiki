@@ -129,5 +129,5 @@ reimplementation of a (widespread) tutorial (e.g. from JavaFX docs or an interes
 
 Of course, I'm more than happy to see a lot of examples outside of the [kotlinfx-demos]
 subproject in separate repositories like it is done for ScalaFX with [ProScalaFX](https://github.com/jpsacha/ProScalaFX) or [ScalaFX Ensemble](https://github.com/scalafx/scalafx-ensemble). 
-If you do this then please add a link to the wiki!
+If you do this then please add a link to the wiki! See also [KotlinFX Ensemble](https://github.com/eugenkiss/kotlinfx-ensemble).
  
