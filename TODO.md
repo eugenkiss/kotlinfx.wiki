@@ -42,14 +42,6 @@ the extension properties.
 TODO: This could help: https://github.com/JetBrains/kotlin/tree/master/libraries/stdlib
 
 
-### Gradle and Packaging
-
-It'd be great if someday people could just add a dependency to their `build.gradle` file
-in order to use KotlinFX. Currently, this is not possible.
-
-TODO: http://blog.kaltepoth.de/posts/2010/09/06/github-maven-repositories.html
-
-
 ### Documentation Reuse
 
 It'd be great if the JavaDoc from JavaFX could be injected into the builders and extension
