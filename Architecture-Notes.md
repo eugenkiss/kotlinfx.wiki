@@ -1,9 +1,9 @@
-# Builders
+## Builders
 
   [builder-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/builders
   [kotlin-html-builder]: http://confluence.jetbrains.com/display/Kotlin/Type-safe+Groovy-style+builders
 
-[Builders][builder-code] are modeled after [Kotlin's HTML Builder example](kotlin-html-builder). For illustration, a builder for a `Button` looks something like the following:
+[Builders][builder-code] are modeled after [Kotlin's HTML Builder example](kotlin-html-builder). For illustration, a builder for a `Button` looks something like the following.
 
 ```kotlin
 public fun Button(
@@ -15,7 +15,7 @@ f: javafx.scene.control.Button.() -> Unit = {}): javafx.scene.control.Button {
 }
 ```
 
-The `Button`-builder takes at first some commonly needed named parameters with default values. Here it is the button's text. The last parameter is always an anonymous extension function on a JavaFX class also with the default value of an no-op function so that a user doesn't have to provide it if there is no need to. The body of the `Button`-builder function should be self-explanatory. Let's see how this builder can be used:
+The `Button`-builder takes at first some commonly needed named parameters with default values. Here it is the button's text. The last parameter is always an anonymous extension function on a JavaFX class also with the default value of an no-op function so that a user doesn't have to provide it if there is no need to. The body of the `Button`-builder function should be self-explanatory. Let's see how this builder can be used.
 
 ```kotlin
 val button1 = Button(text="Click me!")
@@ -24,7 +24,7 @@ val button2 = Button("I do something!") {
 }
 ```
 
-The builders for panes are slightly more complicated. There is a trait `K` that extends the class `Pane` and defines some useful operators:
+The builders for panes are slightly more complicated. There is a trait `K` that extends the class `Pane` and defines some useful operators.
 
 ```kotlin
 trait K : Pane {
@@ -39,7 +39,7 @@ trait K : Pane {
 }
 ```
 
-And then a concrete builder is defined as follows:
+And then a concrete builder is defined as follows.
 
 ```kotlin
 public fun HBox(
@@ -55,7 +55,7 @@ f: HBoxK.() -> Unit): HBox {
 class HBoxK : HBox(), K
 ```
 
-Which results in a usage like:
+Which results in the following usage. 
 
 ```kotlin
 HBox(spacing=10.0, padding=Insets(10.0)) {
@@ -65,3 +65,32 @@ HBox(spacing=10.0, padding=Insets(10.0)) {
 
 By using the trait `K` this way I only have to define the + operator once in the
 trait instead of in each concrete `Pane` subclass like `HBoxK`.
+
+
+## Extension Properties
+
+  [properties-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/properties
+  [property-issue]: http://youtrack.jetbrains.com/issue/KT-4970
+  [property-issue2]: http://devnet.jetbrains.com/message/5514838#5514838
+
+[Extension properties][properties-code] allow you to use a field-like syntax for getters and setters of JavaFX classes. For example, by defining an extension property `padding` on class `Pane` as follows
+
+```kotlin
+public var Pane.padding: Insets
+    get() = getPadding()!!
+    set(v) = setPadding(v)
+```
+
+you can set the padding attribute of a pane the following way.
+
+```kotlin
+pane.padding = Insets(10)
+```
+
+In ScalaFX `pane.padding` is equivalent to `pane.paddingProperty()` and `pane.padding = Insets(10)` is equivalent to `pane.paddingProperty().set(Insets(10))`. That is, the getter returns the corresponding property and the setter does not expect a property but a (primitive) value for the property. This way expressions involving properties look very natural and getting the value behind the property is still easy (`pane.padding.get`). Therefore, I find ScalaFX's approach very good. Unfortunately, it is currently impossible to achieve the same effect in Kotlin as the setter parameter type must not differ from the getter type. I have filed [an issue][property-issue] to consider relaxing this constraint and [argued for its usefulness][property-issue2].
+
+In the meantime, JavaFX properties in KotlinFX can be used as follows.
+
+```kotlin
+val insets = pane.paddingP.v
+```
