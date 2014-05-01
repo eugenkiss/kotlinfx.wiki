@@ -118,6 +118,8 @@ The example above used Kotlin's feature of omitting the dot and parantheses on a
 
 ## Demos
 
+  [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
+
 For the [kotlinfx-demos] subproject I don't want to have too many examples. 
 I want to keep the subproject clear and succinct. As KotlinFX is a layer on top of JavaFX that
 is not too alien from JavaFX it is often obious how a particular JavaFX example would
