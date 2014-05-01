@@ -59,3 +59,27 @@ I would be glad to hear suggestions for improvements. Contributers are welcome!
 See the [[Architecture Notes]] and [[TODO]] page for more information about this project.
 
   [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
+
+
+## Usage Instructions
+
+Snapshots of the library are irregularly published in the following Maven repository: <http://eugenkiss.github.io/kotlinfx/repository/>.
+
+That means, you can add the following to the `build.gradle` of your Gradle based Kotlin project to use KotlinFX.
+
+```groovy
+repositories {
+    // ... your other repositories ...
+    maven {
+        url 'http://eugenkiss.github.io/kotlinfx/repository'
+    }
+}
+dependencies {
+    // ... your other dependencies ...
+    compile "kotlinfx:kotlinfx:0.1-SNAPSHOT"
+}
+```
+
+The instructions for Maven are similar.
+
+You can also simply download the jar file from the URL above and use it the classical way.  
