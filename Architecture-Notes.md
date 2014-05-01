@@ -94,3 +94,23 @@ In the meantime, JavaFX properties in KotlinFX can be used as follows.
 ```kotlin
 val insets = pane.paddingP.v
 ```
+
+
+## Bindings
+
+  [bindings-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/bindings
+
+[KotlinFX bindings][bindings-code] allow you to use a more natural syntax for describing bindings between JavaFX properties. For example, by “overloading” the division operator on `DoubleExpression` as follows
+
+```kotlin
+fun DoubleExpression.div(other: ObservableNumberValue): DoubleBinding =
+    this.divide(other)!!
+```
+
+you can define a binding the following way.
+
+```kotlin
+progressBar.progressP bind (elapsed / slider.valueP)
+```
+
+The example above used Kotlin's feature of omitting the dot and parantheses on a binary function call. The reason why the parantheses are not actually omitted in the example above is that otherwise the definition would be parsed incorrectly, namely as `progressBar.progressP.bind(elapsed) / slider.valueP` which clearly makes no sense. It would be cool if when using this feature the binding power of the called function would be lower so that it would be possible to simply write `progressBar.progressP bind elapsed / slider.valueP`. It works this way in ScalaFX with the `<==` operator. There are other limitations of KotlinFX bindings compared to ScalaFX bindings but KotlinFX bindings are still better than the verbose and non-native way of describing bindings in pure JavaFX.
