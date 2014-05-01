@@ -13,6 +13,14 @@ Currently there are far too few examples in the [kotlinfx-demos] subproject.
 [KotlinFX Ensemble](https://github.com/eugenkiss/kotlinfx-ensemble) could use some help!
 
 
+### Code Generation
+
+I suspect a lot of layer code could be generated instead of manually specified in particular
+the extension properties.
+
+TODO: This could help: https://github.com/JetBrains/kotlin/tree/master/libraries/stdlib
+
+
 ### Animation DSL
 
 One eye-candy feature of JavaFX are animations. ScalaFX provides a tailored syntax
@@ -22,14 +30,6 @@ for animations. KotlinFX should have this, too.
 ### CSS DSL
 
 It would be cool if KotlinFX provided a type-assisted CSS DSL.
-
-
-### Code Generation
-
-I suspect a lot of layer code could be generated instead of manually specified in particular
-the extension properties.
-
-TODO: This could help: https://github.com/JetBrains/kotlin/tree/master/libraries/stdlib
 
 
 ### Documentation Reuse
