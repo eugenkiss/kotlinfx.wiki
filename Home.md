@@ -63,7 +63,7 @@ See the [[Architecture Notes]] and [[TODO]] page for more information about this
 
 ## Usage Instructions
 
-Snapshots of the library are irregularly published in the following Maven repository: <http://eugenkiss.github.io/kotlinfx/repository/>.
+Snapshots of the library are irregularly published to the following Maven repository: <http://eugenkiss.github.io/kotlinfx/repository/>.
 
 That means, you can add the following to the `build.gradle` of your Gradle based Kotlin project to use KotlinFX.
 
