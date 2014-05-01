@@ -114,3 +114,13 @@ progressBar.progressP bind (elapsed / slider.valueP)
 ```
 
 The example above used Kotlin's feature of omitting the dot and parantheses on a binary function call. The reason why the parantheses are not actually omitted in the example above is that otherwise the definition would be parsed incorrectly, namely as `progressBar.progressP.bind(elapsed) / slider.valueP` which clearly makes no sense. It would be cool if when using this feature the binding power of the called function would be lower so that it would be possible to simply write `progressBar.progressP bind elapsed / slider.valueP`. It works this way in ScalaFX with the `<==` operator. There are other limitations of KotlinFX bindings compared to ScalaFX bindings but KotlinFX bindings are still better than the verbose and non-native way of describing bindings in pure JavaFX.
+
+
+## Demos
+
+For the [kotlinfx-demos] subproject I don't want to have too many examples. 
+I want to keep the subproject clear and succinct. As KotlinFX is a layer on top of JavaFX that
+is not too alien from JavaFX it is often obious how a particular JavaFX example would
+look in KotlinFX so it does not make sense to have a lot of examples just because. 
+A good example shows particular benefits of KotlinFX over pure Kotlin+JavaFX or it is a 
+reimplementation of a (widespread) tutorial (e.g. from JavaFX docs or an interesting example from ScalaFX/GroovyFX) and it does not repeat essentially another example that already exists as a demo.   
