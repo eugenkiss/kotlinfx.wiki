@@ -73,7 +73,7 @@ trait instead of in each concrete `Pane` subclass like `HBoxK`.
   [property-issue]: http://youtrack.jetbrains.com/issue/KT-4970
   [property-issue2]: http://devnet.jetbrains.com/message/5514838#5514838
 
-[Extension properties][properties-code] allow you to use a field-like syntax for getters and setters of JavaFX classes. For example, by defining an extension property `padding` on class `Pane` as follows
+[Extension properties][properties-code] provide a field-like syntax for getters and setters of JavaFX classes. For illustration, defining an extension property `padding` on class `Pane` as follows
 
 ```kotlin
 public var Pane.padding: Insets
@@ -81,7 +81,7 @@ public var Pane.padding: Insets
     set(v) = setPadding(v)
 ```
 
-you can set the padding attribute of a pane the following way.
+allows setting the padding attribute of a pane the following way.
 
 ```kotlin
 pane.padding = Insets(10)
@@ -100,14 +100,14 @@ val insets = pane.paddingP.v
 
   [bindings-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/bindings
 
-[KotlinFX bindings][bindings-code] allow you to use a more natural syntax for describing bindings between JavaFX properties. For example, by “overloading” the division operator on `DoubleExpression` as follows
+[KotlinFX bindings][bindings-code] provides a more natural syntax for describing bindings between JavaFX properties. For illustration, “overloading” the division operator on `DoubleExpression` as follows
 
 ```kotlin
 fun DoubleExpression.div(other: ObservableNumberValue): DoubleBinding =
     this.divide(other)!!
 ```
 
-you can define a binding the following way.
+allows defining a binding the following way.
 
 ```kotlin
 progressBar.progressP bind (elapsed / slider.valueP)
