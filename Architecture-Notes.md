@@ -124,7 +124,7 @@ To understand the motivation let's consider the following [Flight Booker GUI exa
 
 In Swing all you had were callbacks which are an unsatisfying solution to encode functional dependencies between components due to their inversion of control and relative verbosity. See for yourself with [the solution to the Flight Booker task in Java7/Swing](https://github.com/eugenkiss/7guis/blob/master/Java7-Swing/src/sevenguis/flightbooker/FlightBooker.java).
 
-It turns out that data-binding is a good idea to solve these kind of issues. Not for nothing did JavaFX introduce this feature. The solution can be found [here](https://github.com/eugenkiss/7guis/blob/master/Java8-JavaFX/src/sevenguis/flightbooker/FlightBooker.java). For illustration, here's an excerpt of the relevant parts:
+It turns out that data-binding is a good idea to solve these kinds of issues. Not for nothing did JavaFX introduce this feature. The solution can be found [here](https://github.com/eugenkiss/7guis/blob/master/Java8-JavaFX/src/sevenguis/flightbooker/FlightBooker.java). For illustration, here's an excerpt of the relevant parts:
 
 ```java
 returnDate.disableProperty().bind(flightType.valueProperty().isEqualTo("one-way flight"));
