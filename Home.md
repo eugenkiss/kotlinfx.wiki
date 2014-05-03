@@ -15,26 +15,21 @@ setters and getters transparent and KotlinFX's bindings are a more succinct,
 native-looking and natural way (i.e. using operators where possible) to define JavaFX 
 bindings between JavaFX properties.
 
-[JavaFX’s hello world example](http://docs.oracle.com/javafx/2/get_started/hello_world.htm)
-in KotlinFX looks as follows:
+[ScalaFX’s frontpage example](https://code.google.com/p/scalafx/#A_Programmer-Friendly_Object-Literal-Like_Syntax) looks as follows in KotlinFX:
 
 ```kotlin
-import javafx.application.Application
-import javafx.stage.Stage
-import kotlinfx.builders.*
-import kotlinfx.properties.*
-
-fun main(args: Array<String>) {
-    Application.launch(javaClass<HelloWorld>())
-}
-
 class HelloWorld : Application() {
     override fun start(stage: Stage?) {
-        Stage(stage, title="Hello World!") {
-            scene = Scene(width=300.0, height=250.0) {
-                root = StackPane {
-                    + Button("Say 'Hello World'") {
-                        setOnAction { println("Hello World!") }
+        Stage(stage, title="Hello World") {
+            scene = Scene(width=600.0, height=450.0) {
+                fill = Color.LIGHTGREEN
+                root = Pane {
+                    + Rectangle {
+                        x = 25.0
+                        y = 40.0
+                        width = 100.0
+                        height = 100.0
+                        fill { if (hover()) Color.GREEN else Color.RED }
                     }
                 }
             }
