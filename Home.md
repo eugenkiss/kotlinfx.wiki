@@ -13,7 +13,9 @@ exposed as named parameters with default values so that even using the builders 
 mere constructors without nesting is beneficial. Extension properties make Java's 
 setters and getters transparent and KotlinFX's bindings are a more succinct,
 native-looking and natural way (i.e. using operators where possible) to define JavaFX 
-bindings between JavaFX properties.
+bindings between JavaFX properties. A special treat that KotlinFX provides is a
+natural way to express functional dependencies (an alternative to JavaFX Bindings)
+via **[[Kalium|Architecture-Notes#kalium]]**.
 
 [ScalaFX’s frontpage example](https://code.google.com/p/scalafx/#A_Programmer-Friendly_Object-Literal-Like_Syntax) looks as follows in KotlinFX:
 
