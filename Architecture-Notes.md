@@ -100,7 +100,7 @@ val insets = pane.paddingP.v
 
   [bindings-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/bindings
 
-[KotlinFX bindings][bindings-code] provides a more natural syntax for describing bindings between JavaFX properties. For illustration, “overloading” the division operator on `DoubleExpression` as follows
+[KotlinFX bindings][bindings-code] provide a more natural syntax for describing bindings between JavaFX properties. For illustration, “overloading” the division operator on `DoubleExpression` as follows
 
 ```kotlin
 fun DoubleExpression.div(other: ObservableNumberValue): DoubleBinding =
