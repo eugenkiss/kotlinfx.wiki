@@ -218,8 +218,8 @@ For the [kotlinfx-demos] subproject I don't want to have too many examples.
 I want to keep the subproject clear and succinct. As KotlinFX is a layer on top of JavaFX that
 is not too alien from JavaFX it is often obious how a particular JavaFX example would
 look in KotlinFX so it does not make sense to have a lot of examples just because. 
-A good example shows particular benefits of KotlinFX over pure Kotlin+JavaFX or it is a 
-reimplementation of a (widespread) tutorial (e.g. from JavaFX docs or an interesting example from ScalaFX/GroovyFX) and it does not repeat essentially another example that already exists as a demo.  
+A good example shows particular benefits of KotlinFX over pure Kotlin and JavaFX or it is a 
+reimplementation of a widespread or good tutorial/example, e.g. from JavaFX's docs or an interesting example from ScalaFX/GroovyFX.
 
 Of course, I'm more than happy to see a lot of examples outside of the [kotlinfx-demos]
 subproject in separate repositories like it is done for ScalaFX with [ProScalaFX](https://github.com/jpsacha/ProScalaFX) or [ScalaFX Ensemble](https://github.com/scalafx/scalafx-ensemble). 
