@@ -118,7 +118,9 @@ The example above used Kotlin's feature of omitting the dot and parantheses on a
 
 ## Kalium
 
-Kalium is a reactive way to define functional dependencies in KotlinFX.
+  [kalium-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/kalium
+
+[Kalium][kalium-code] is a reactive way to define functional dependencies in KotlinFX.
 
 To understand the motivation let's consider the following [Flight Booker GUI example](https://github.com/eugenkiss/7guis/wiki#flight-booker).
 In Swing all you had were callbacks which are an unsatisfying solution to encode functional dependencies between components due to their inversion of control and verbosity. See for yourself with [the solution to the Flight Booker task in Java7/Swing](https://github.com/eugenkiss/7guis/blob/master/Java7-Swing/src/sevenguis/flightbooker/FlightBooker.java).
@@ -205,7 +207,7 @@ fahrenheit.text { if (isNumeric(celsius.text())) cToF(celsius.text()) else fahre
 
 We see that JavaFX has a special case binding construct for bidirectional dataflow whereas in Kalium it just works™.
 
-The [current implementation](https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/kalium) is naive and can surely be improved drastically — suggestions are welcome. It's also incomplete, that is I again only implemented as much as is needed to make the few examples look good. That said, I'm foremost interested in the usability aspects of such a reactive API and how to integrate it well with existing toolkits like for instance JavaFX via KotlinFX — suggestions are welcome as well. There are *a lot* more things to work on. E.g., making a reusable library out of Kalium with combinators and stuff in the same vein as Scala.Rx (hard), creating more examples to discover the limitations and further potential improvements of the current API, incorporating the many more ideas from the aforementioned papers, increasing efficiency and so on.
+The [current implementation][kalium-code] is naive and can surely be improved drastically — suggestions are welcome. It's also incomplete, that is I again only implemented as much as is needed to make the few examples look good. That said, I'm foremost interested in the usability aspects of such a reactive API and how to integrate it well with existing toolkits like for instance JavaFX via KotlinFX — suggestions are welcome as well. There are *a lot* more things to work on. E.g., making a reusable library out of Kalium with combinators and stuff in the same vein as Scala.Rx (hard), creating more examples to discover the limitations and further potential improvements of the current API, incorporating the many more ideas from the aforementioned papers, increasing efficiency and so on.
 
 I have to nag at the [getter-setter-type-properties issue](http://youtrack.jetbrains.com/issue/KT-4970) again :). It is very easy to forget to use `()` and then not having the reactive expression automatically update because e.g. `flightType.value` and `flightType.value()` return the same type. If `flightType.value` returned a JavaFX property instead (like it's done in ScalaFX) in most cases the compiler would complain if you forgot the `()`. A clear usability advantage. I tried making `flightType.value` return the corresponding JavaFX property but then you lose convenience on other ends as setting a value must be done with a setter which leads to, for example, ugly builder code.
 
