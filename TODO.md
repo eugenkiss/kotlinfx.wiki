@@ -20,6 +20,8 @@ the extension properties.
 
 TODO: This could help: https://github.com/JetBrains/kotlin/tree/master/libraries/stdlib
 
+* http://wiki.eclipse.org/JDT_Core/Java8
+
 * http://www.programcreek.com/2011/01/a-complete-standalone-example-of-astparser/
 * http://www.programcreek.com/2011/11/use-jdt-astparser-to-parse-java-file/
 * http://www.programcreek.com/2012/02/eclipse-jdt-tutorial-java-search-engine-example/
