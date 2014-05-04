@@ -25,7 +25,6 @@ TODO: This could help: https://github.com/JetBrains/kotlin/tree/master/libraries
 * http://www.programcreek.com/2012/02/eclipse-jdt-tutorial-java-search-engine-example/
 * http://www.programcreek.com/2011/01/best-java-development-tooling-jdt-and-astparser-tutorials/
 * http://stackoverflow.com/questions/5243875/programatically-writing-java
-* http://stackoverflow.com/questions/5423052/eclipse-jdt-tutorials
 * http://joshbranchaud.wordpress.com/2012/02/07/using-jdts-astparser-with-external-java-files/
 * http://www.programcreek.com/2012/08/parse-a-sequence-of-java-statements-by-using-jdt-astparser/
 * http://www.programcreek.com/2012/11/get-variable-name-by-using-fielddeclaration/
