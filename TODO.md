@@ -23,7 +23,7 @@ the extension properties.
 
 ### JFXApp Pendant
 
-In ScalaFX it is sufficient to create an object that extends `JFXApp` and set its stage to create a launchable application. Presumably, `JFXApp` contains a `main` method that is implicitly executed when the object that extends `JFXApp` runs. So there is no need to define a main method for simple cases. KotlinFX should have this, too! See http://youtrack.jetbrains.com/issue/KT-5004
+In ScalaFX it is sufficient to create an object that extends `JFXApp` and set its stage to create a launchable application. Presumably, `JFXApp` contains a `main` method that is implicitly executed when the object that extends `JFXApp` is run. So there is no need to define a main method for simple cases. KotlinFX should have this, too! See http://youtrack.jetbrains.com/issue/KT-5004
 
 
 ### Animation DSL
