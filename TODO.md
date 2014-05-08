@@ -1,10 +1,5 @@
    [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
 
-### More Functionality
-
-The library currently contains only as much functionality as is needed to make the few examples
-int the [kotlinfx-demos] subproject look good. Naturally, there is much functionality still to add. 
-
 
 ### More Examples
 
