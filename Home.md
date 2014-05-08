@@ -64,7 +64,7 @@ repositories {
 }
 dependencies {
     // ... your other dependencies ...
-    compile "kotlinfx:kotlinfx:0.1-SNAPSHOT"
+    compile "com.eugenkiss:kotlinfx:0.1-SNAPSHOT"
 }
 ```
 
