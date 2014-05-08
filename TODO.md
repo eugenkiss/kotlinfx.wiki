@@ -47,4 +47,4 @@ properties. But I don't know how feasible this is.
 
   [ReactFX]: https://github.com/TomasMikula/ReactFX
 
-Research the distinctions of ReactFX and Kalium (Kalium focused on time-varying values, ReactFX focused on event-streams, observable collections and asynchronicity). Find out if and how ReactFX and Kalium can be combined.
+Research the distinctions of [ReactFX] and Kalium (Kalium focused on time-varying values, ReactFX focused on event-streams, observable collections and asynchronicity). Find out if and how [ReactFX] and Kalium can be combined.
