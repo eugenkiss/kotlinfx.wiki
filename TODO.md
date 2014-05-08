@@ -41,3 +41,10 @@ It would be cool if KotlinFX provided a type-assisted CSS DSL.
 
 It'd be great if the JavaDoc from JavaFX could be injected into the builders and extension
 properties. But I don't know how feasible this is.
+
+
+### ReactFX & Kalium
+
+  [ReactFX]: https://github.com/TomasMikula/ReactFX
+
+Research the distinctions of ReactFX and Kalium (Kalium focused on time-varying values, ReactFX focused on event-streams, observable collections and asynchronicity). Find out if and how ReactFX and Kalium can be combined.
