@@ -13,7 +13,7 @@ Currently there are far too few examples in the [kotlinfx-demos] subproject.
 I suspect a lot of layer code could be generated instead of manually specified in particular
 the extension properties.
 
-(This is currently being worked on)
+(This is currently being worked on - only generation of abbreviations (`textp` instead of `textProperty()` and `text.v` instead of `text.getValue()` or `text.value`) is left)
 
 
 ### JFXApp Pendant
