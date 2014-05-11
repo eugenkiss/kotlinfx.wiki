@@ -41,3 +41,7 @@ properties. But I don't know how feasible this is.
   [ReactFX]: https://github.com/TomasMikula/ReactFX
 
 Research the distinctions of [ReactFX] and Kalium (Kalium focused on time-varying values, ReactFX focused on event-streams, observable collections and asynchronicity). Find out if and how [ReactFX] and Kalium can be combined.
+
+### Scala.React
+
+There is this imperative reactive language in the Scala.React paper. Research if and how it can be integrated into KotlinFX or something similar and if it is even worthwhile to do so.
