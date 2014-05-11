@@ -6,12 +6,12 @@
   [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
 
 KotlinFX is a layer on top of [JavaFX 8] in the same vein as [ScalaFX] and [GroovyFX] are.
-The main benefits of KotlinFX over pure Kotlin for JavaFX 8 are UI builders, extension properties for getters and setters, more natural JavaFX bindings and reactive expressions. 
+The main benefits of KotlinFX over pure Kotlin for JavaFX 8 are UI builders, extension properties for getters and setters, more natural JavaFX binding expressions and alternative reactive expressions. 
 
 * UI builders allow you to define the UI layout in a hierarchical manner. The builders also have some common properties exposed as named parameters with default values so that even using the builders as mere constructors without nesting is beneficial. 
-* Extension properties make it possible to forego JavaFX's setters and getters and use them as if they merely fields.
-* KotlinFX's bindings are a more succinct and more natural way to define JavaFX bindings. 
-* A special treat that KotlinFX provides is a reactive and *very* natural way to express functional dependencies via **[[Kalium|Architecture-Notes#kalium]]** as an alternative to bindings.
+* Extension properties make it possible to use JavaFX's setters and getters as if they were fields.
+* KotlinFX's binding expressions are a more succinct and more natural way to define JavaFX binding expressions. 
+* **[[Kalium|Architecture-Notes#kalium]]** is a reactive and *very* convenient way to express functional dependencies between components as an alternative to binding expressions.
 
 [ScalaFX’s frontpage example](https://code.google.com/p/scalafx/#A_Programmer-Friendly_Object-Literal-Like_Syntax) looks as follows in KotlinFX:
 
