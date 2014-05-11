@@ -40,7 +40,7 @@ The [kotlinfx-demos] subproject has many more examples.
 
 Still not convinced? Then you should read [[Why KotlinFX?]]!
 
-You want to kontribute? That's great! The [[Architecture Notes]] and [[TODO]] page should help you get started. In any case, feel free to contact me (@eugenkiss).
+You want to kontribute? That's great! The [[Architecture Notes]] and [[TODO]] page should help you get started. In any case, feel free to contact me.
 
   [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
 
