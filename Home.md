@@ -36,20 +36,11 @@ class HelloWorld : Application() {
 }
 ```
 
-See the [kotlinfx-demos] subproject for more examples.
+The [kotlinfx-demos] subproject has many more examples.
 
-Please note that KotlinFX is currently in the very early **“proof-of-concept phase”**. 
-That means that I only implemented as much of the library as is needed
-to make the few examples in the [kotlinfx-demos] subproject look good. 
-I think the basic structure of the library is sound — I'm very open to suggestions nonetheless —
-so that implementing most of the rest of the library is primarily an
-“endurance test”. However, I don't know if I'll have the required endurance
-for the rest :(. At the very least there is now a proof of concept Kotlin
-integration for JavaFX 8.
+Still not convinced? Then you should read [[Why KotlinFX?]]!
 
-I would be glad to hear suggestions for improvements. Contributers are welcome!
-
-See the [[Architecture Notes]] and [[TODO]] page for more information about this project.
+You want to kontribute? That is great! The [[Architecture Notes]] and [[TODO]] page should help you get started.
 
   [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
 
