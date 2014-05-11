@@ -1,4 +1,4 @@
 [[KotlinFX|Home]]  
-[[Why KotlinFX?]]  
+[[Why KotlinFX]]  
 [[Architecture|Architecture Notes]]  
 [[Roadmap|TODO]]
