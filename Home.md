@@ -6,7 +6,7 @@
   [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
 
 KotlinFX is a layer on top of [JavaFX 8] in the same vein as [ScalaFX] and [GroovyFX] are.
-The main benefits of KotlinFX over pure Kotlin for JavaFX 8 are: UI builders, extension properties for getters and setters, more natural JavaFX bindings and reactive expressions. 
+The main benefits of KotlinFX over pure Kotlin for JavaFX 8 are UI builders, extension properties for getters and setters, more natural JavaFX bindings and reactive expressions. 
 
 * UI builders allow you to define the UI layout in a hierarchical manner. The builders also have some common properties exposed as named parameters with default values so that even using the builders as mere constructors without nesting is beneficial. 
 * Extension properties make it possible to forego JavaFX's setters and getters and use them as if they merely fields.
