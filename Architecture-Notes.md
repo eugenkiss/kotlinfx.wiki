@@ -212,6 +212,11 @@ The [current implementation][kalium-code] is naive and can surely be improved dr
 I have to nag at the [getter-setter-type-properties issue](http://youtrack.jetbrains.com/issue/KT-4970) again :). It is very easy to forget to use `()` and then not having the reactive expression automatically update because e.g. `flightType.value` and `flightType.value()` return the same type. If `flightType.value` returned a JavaFX property instead (like it's done in ScalaFX) in most cases the compiler would complain if you forgot the `()`. A clear usability advantage. I tried making `flightType.value` return the corresponding JavaFX property but then you lose convenience on other ends as setting a value must be done with a setter which leads to, for example, ugly builder code.
 
 
+## Code Generation
+
+TODO
+
+
 ## Demos
 
   [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
