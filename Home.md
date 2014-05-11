@@ -10,7 +10,7 @@ The main benefits of KotlinFX over pure Kotlin for JavaFX 8 are UI builders, ext
 
 * UI builders allow you to define the UI layout in a hierarchical manner. The builders also have some common properties exposed as named parameters with default values so that even using the builders as mere constructors without nesting is beneficial. 
 * Extension properties make it possible to use JavaFX's setters and getters as if they were fields.
-* KotlinFX's binding expressions are a more succinct and more natural way to define JavaFX binding expressions. 
+* KotlinFX binding expressions are a more succinct and more natural way to define JavaFX binding expressions. 
 * **[[Kalium|Architecture-Notes#kalium]]** is a reactive and *very* convenient way to express functional dependencies between components as an alternative to binding expressions.
 
 [ScalaFX’s frontpage example](https://code.google.com/p/scalafx/#A_Programmer-Friendly_Object-Literal-Like_Syntax) looks as follows in KotlinFX:
