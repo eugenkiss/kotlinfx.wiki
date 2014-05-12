@@ -45,3 +45,12 @@ Research the distinctions of [ReactFX] and Kalium (Kalium focused on time-varyin
 ### Scala.React
 
 There is this imperative reactive language in the Scala.React paper. Research if and how it can be integrated into KotlinFX or something similar and if it is even worthwhile to do so.
+
+
+### Subprojects for Popular External JavaFX Libraries
+
+Create subprojects in this repository with bindings for popular external libraries like
+
+* [ControlsFX](http://fxexperience.com/controlsfx/)
+* [JFXtras](http://jfxtras.org/)
+* [FXMisc](http://www.fxmisc.org/)
