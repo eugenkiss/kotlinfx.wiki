@@ -13,6 +13,9 @@ Currently there are far too few examples in the [kotlinfx-demos] subproject.
 
 [KotlinFX Ensemble](https://github.com/eugenkiss/kotlinfx-ensemble) could use some help!
 
+Creating more examples also helps in finding API issues. E.g. maybe a builder for a control should have
+an additional attribute as a named parameter to improve convenience of the API.
+
 
 ### JFXApp Pendant
 
