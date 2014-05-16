@@ -1,6 +1,6 @@
    [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
 
-### Finishing Builder and Binding functionality
+### Finish Builder Functionality
 
 See  https://github.com/eugenkiss/kotlinfx/issues/2
 
