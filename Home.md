@@ -47,7 +47,7 @@ You want to kontribute? That's great! The [[Architecture Notes]] and [[TODO]] pa
 
 Snapshots of the library are irregularly published to the following Maven repository: <http://eugenkiss.github.io/kotlinfx/repository/>.
 
-That means, you can add the following to the `build.gradle` of your Gradle based Kotlin project to use KotlinFX.
+That means, you can add the following to the `build.gradle` of your Gradle based Kotlin project to use KotlinFX:
 
 ```groovy
 repositories {
