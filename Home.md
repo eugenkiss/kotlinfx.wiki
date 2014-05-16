@@ -51,13 +51,11 @@ That means, you can add the following to the `build.gradle` of your Gradle based
 
 ```groovy
 repositories {
-    // ... your other repositories ...
     maven {
         url 'http://eugenkiss.github.io/kotlinfx/repository'
     }
 }
 dependencies {
-    // ... your other dependencies ...
     compile "com.eugenkiss:kotlinfx:0.1-SNAPSHOT"
 }
 ```
