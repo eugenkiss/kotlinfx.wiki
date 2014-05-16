@@ -122,6 +122,8 @@ The example above used Kotlin's feature of omitting the dot and parantheses on a
 
   [kalium-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/kalium
 
+TODO: Kalium is experimental. Uses the naive approach of on-demand recomputation (link Towards paper), but okay as initial aim us usability experimentation (also no obs construct yet). Explain the implementation. Also V and K. Name possible improvements.
+
 [Kalium][kalium-code] is a reactive way to define functional dependencies in KotlinFX.
 
 To understand the motivation let's consider the following [Flight Booker GUI example](https://github.com/eugenkiss/7guis/wiki#flight-booker).
