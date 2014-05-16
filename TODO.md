@@ -23,7 +23,12 @@ In ScalaFX it is sufficient to create an object that extends `JFXApp` and set it
 ### Animation DSL
 
 One eye-candy feature of JavaFX are animations. ScalaFX provides a tailored syntax
-for animations. KotlinFX should have this, too.
+for animations. KotlinFX should have this, too, if possible.
+
+
+### Kalium Improvements
+
+TODO: Improve efficiency (Link Towards paper). Add Obs construct.
 
 
 ### Abbreviations for Observable Collections
