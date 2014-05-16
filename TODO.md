@@ -2,11 +2,7 @@
 
 ### Finishing Builder and Binding functionality
 
-The rest of the builder extensions as well as JavaFX binding extensions have to be written.
-
-(This is currently being worked on)
-
-See also https://github.com/eugenkiss/kotlinfx/issues/2
+See  https://github.com/eugenkiss/kotlinfx/issues/2
 
 ### Abbreviations for Observable Collections
 
