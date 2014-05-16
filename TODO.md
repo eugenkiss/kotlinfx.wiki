@@ -6,6 +6,8 @@ The rest of the builder extensions as well as JavaFX binding extensions have to 
 
 (This is currently being worked on)
 
+See also https://github.com/eugenkiss/kotlinfx/issues/2
+
 ### Abbreviations for Observable Collections
 
 Like Kotlin's `listOf` etc. create functions for observable collections so as to not always have to `FXCollections.observableList` or `observableList` if statically imported `FXCollections` but rather package `obs` and then `obs.listOf()` etc.
