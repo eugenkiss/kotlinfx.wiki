@@ -1,6 +1,6 @@
    [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
 
-### Finish Builder Functionality
+### Complete Remaining Builders
 
 See  https://github.com/eugenkiss/kotlinfx/issues/2
 
