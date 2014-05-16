@@ -100,6 +100,8 @@ val insets = pane.paddingP.v
 
   [bindings-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/bindings
 
+TODO: say Kotlin operator kinda limited that's why not possible to use == >= etc. If you want you need Kalium
+
 [KotlinFX bindings][bindings-code] provide a more natural syntax for describing bindings between JavaFX properties. For illustration, “overloading” the division operator on `DoubleExpression` as follows
 
 ```kotlin
