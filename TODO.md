@@ -4,9 +4,6 @@
 
 See  https://github.com/eugenkiss/kotlinfx/issues/2
 
-### Abbreviations for Observable Collections
-
-Like Kotlin's `listOf` etc. create functions for observable collections so as to not always have to `FXCollections.observableList` or `observableList` if statically imported `FXCollections` but rather package `obs` and then `obs.listOf()` etc.
 
 ### More Examples
 
@@ -29,15 +26,14 @@ One eye-candy feature of JavaFX are animations. ScalaFX provides a tailored synt
 for animations. KotlinFX should have this, too.
 
 
+### Abbreviations for Observable Collections
+
+Like Kotlin's `listOf` etc. create functions for observable collections so as to not always have to `FXCollections.observableList` or `observableList` if statically imported `FXCollections` but rather package `obs` and then `obs.listOf()` etc.
+
+
 ### CSS DSL
 
 It would be cool if KotlinFX provided a type-assisted CSS DSL.
-
-
-### Documentation Reuse
-
-It'd be great if the JavaDoc from JavaFX could be injected into the builders and extension
-properties. But I don't know how feasible this is.
 
 
 ### ReactFX & Kalium
