@@ -107,7 +107,17 @@ val text = count.text
 
 Using Kotlin's extension properties rather than getters and setters leads to terser code without losing clarity and has better [role expressiveness](http://homepage.ntlworld.com/greenery/workStuff/Papers/AVI2000.PDF) since setting a value syntactically differs from getting a value.
 
-In addition, KotlinFX provides abbreviations for JavaFX properties. For instance, instead of writing `val text = textField.textProperty().getValue()` you may write `val text = textField.textp.v`.
+In addition, KotlinFX provides abbreviations for JavaFX properties. For instance, instead of writing 
+
+```kotlin
+val text = textField.textProperty().getValue()
+``` 
+
+you may write 
+
+```kotlin
+val text = textField.textp.v
+```
 
 Simply add `kotlinfx.properties.*` to your import declarations to use Extension Properties and `kotlinfx.abbreviations.*` for the abbreviations.
 
