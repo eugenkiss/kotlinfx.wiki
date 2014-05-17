@@ -67,7 +67,24 @@ Stage(stage, title = "CRUD") {
 
 Clearly, the hierarchical structure of the UI Builders maps much better to the resulting layout of the application. All this is type-safe and type-assisted.
 
-Now, not for nothing does JavaFX have support for FXML, and therefore GUI designer applications, as specifying layout code in this linear manner as illustrated above is obviously inconvenient. If you are happy with FXML and your GUI designer of choice then you at least have a good alternative for cases where you cannot resort to FXML or a GUI designer for one reason or another. The question is if UI Builders in KotlinFX can make you as productive or more productive than using FXML and thus reduce your tooling requirements and development time. For though GUI designers have advantages they have disadvantages as well. For example, connecting the FXML file with the rest of the application is somewhat rigid and using a GUI designer can be finicky and may prevent the discovery of abstraction possibilities. With UI Builders you retain all the powerful (abstraction) abilities of Kotlin and you do not have context switches between Kotlin code, XML files and GUI designers.
+UI Builders can already be beneficial even without nesting. Let us say we wanted to create an uneditable text field with a width of 50 and the initial string "0". This is how it would be done in JavaFX:
+
+```java
+TextField count = new TextField("0");
+count.setEditable(false);
+count.setPrefWidth(50);
+```
+
+By contrast, this is what can be achieved in KotlinFX:
+
+```kotlin
+val count = TextField("0") { editable = false; prefWidth = 50.0 }
+```
+
+In these cases, UI Builders, so to say, let you use a tailored constructor which was not foreseen by the class designer.
+
+A note on the relation of FXML, GUI designers and UI Builders:
+>Now, not for nothing does JavaFX have support for FXML, and therefore GUI designer applications, as specifying layout code in this linear manner as illustrated above is obviously inconvenient. If you are happy with FXML and your GUI designer of choice then you at least have a good alternative for cases where you cannot resort to FXML or a GUI designer for one reason or another. The question is if UI Builders in KotlinFX can make you as productive or more productive than using FXML and thus reduce your tooling requirements and development time. For though GUI designers have advantages they have disadvantages as well. For example, connecting the FXML file with the rest of the application is somewhat rigid and using a GUI designer can be finicky and may prevent the discovery of abstraction possibilities. With UI Builders you retain all the powerful (abstraction) abilities of Kotlin and you do not have context switches between Kotlin code, XML files and GUI designers.
 
 
 ## Extension Properties
