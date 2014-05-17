@@ -5,9 +5,9 @@ Assuming you are already sold on Kotlin you are surely aware of its very good in
 
 ## UI Builders
 
-UI builders make it possible to define the layout of your GUI application in a hierarchical manner. 
+UI builders make it possible to define the layout of your GUI application in a hierarchical manner thereby improving the closeness of mapping between the structure of the code and the structure of the resulting GUI application. 
 
-The builders also have some common properties exposed as named parameters with default values so that even using the builders as mere constructors without nesting is beneficial.
+Compare layout code of CRUD and provide screenshot.
 
 Also eingehen auf FXML/Scene Builder: http://devnet.jetbrains.com/message/5514691#5514691
 
@@ -22,6 +22,8 @@ Also mention abbreviations.
 ## KotlinFX Binding Expressions
 
 KotlinFX binding expressions provide a more natural syntax for describing bindings between JavaFX properties. 
+
+Show some examples from 7GUIS
 
 
 ## Kalium
