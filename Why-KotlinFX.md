@@ -1,4 +1,4 @@
-Assuming you are already sold on Kotlin you are surely aware of its very good interoperability with Java. So why not just use pure Kotlin together with JavaFX instead of KotlinFX? The reason to prefer KotlinFX is the increased programming usability it provides. In the following, KotlinFX's primary four improvements are presented in detail.
+You are surely aware of Kotlin's very good interoperability with Java. So why not just use pure Kotlin together with JavaFX instead of KotlinFX? The reason to prefer KotlinFX is the increased programming usability it provides. In the following, KotlinFX's primary four improvements are presented in detail.
 
 
 ## UI Builders
