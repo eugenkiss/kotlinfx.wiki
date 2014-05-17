@@ -229,4 +229,6 @@ fahrenheit.text { if (isNumeric(celsius.text())) cToF(celsius.text()) else fahre
 
 We see that JavaFX has a special case binding construct for bidirectional dataflow whereas in Kalium it just works without special constructs.
 
-Please note that Kalium is still experimental. Mainly, the current implementation is not efficient. However, for expressing functional dependencies like in the examples above Kalium is fast enough so in these cases you should use Kalium as an alternative for binding expressions simply because of Kalium's better abstraction capabilities and usability in terms of notational aspects.
+Simply add `kotlinfx.kalium.*` to your import declarations to use Kalium. 
+
+<sub>Please note that Kalium is still experimental. Mainly, the current implementation is not efficient. However, for expressing functional dependencies like in the examples above Kalium is fast enough so in these cases you should use Kalium as an alternative for binding expressions simply because of Kalium's better abstraction capabilities and usability in terms of notational aspects.</sub>
