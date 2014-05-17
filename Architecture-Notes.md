@@ -1,4 +1,6 @@
-## Builders
+On this page I give an overview on the architecture of KotlinFX, decisions that may need additional context to be understandable and remarks on current shortcomings so that potential contributers have it easier to dive into the code.
+
+## UI Builders
 
   [builder-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/builders
   [kotlin-html-builder]: http://confluence.jetbrains.com/display/Kotlin/Type-safe+Groovy-style+builders
