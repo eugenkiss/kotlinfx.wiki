@@ -11,7 +11,7 @@ To give an example, let us say we want to specify the layout of the following GU
 
 [[https://raw.githubusercontent.com/wiki/eugenkiss/7guis/images/crud.png]]
 
-The relevant part of a solution in JavaFX would look something akin to:
+The relevant part of a [solution in JavaFX](https://github.com/eugenkiss/7guis/blob/master/Java8-JavaFX/src/sevenguis/crud/CRUD.java) would look something akin to:
 
 ```java
 BorderPane root = new BorderPane();
@@ -32,17 +32,42 @@ root.setRight(right);
 HBox bottom = new HBox(10, create, update, delete);
 bottom.setPadding(new Insets(10, 0, 0, 0));
 root.setBottom(bottom);
+
+stage.setScene(new Scene(root));
+stage.setTitle("CRUD");
+stage.show();
 ```
 
-Notice the linear structure of the code and the repetition of identifiers. Compare it with the result in KotlinFX
+Notice the linear structure of the code and the repetition of identifiers. Compare it with the [solution in KotlinFX](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/crud/CRUD.kt):
 
 ```kotlin
-TODO
+Stage(stage, title = "CRUD") {
+    scene = Scene {
+        root = BorderPane(padding=Insets(10.0)) {
+            prefWidth = 400.0
+            prefHeight = 400.0
+            top = HBox(spacing=10.0, padding=Insets(bottom=10.0)) {
+                alignment = Pos.BASELINE_LEFT
+                + Label("Filter prefix: ") + prefix
+            }
+            center = entries
+            right = GridPane(padding=Insets(left=10.0)) {
+                hgap = 10.0
+                vgap = 10.0
+                addRow(0, Label("Name: "), name)
+                addRow(1, Label("Surname: "), surname)
+            }
+            bottom = HBox(spacing=10.0, padding=Insets(top=10.0)) {
+                + create + update + delete
+            }
+        }
+    }
+}.show()
 ```
 
-Clearly, ...
+Clearly, the hierarchical structure of the UI Builders maps much better to the resulting layout of the application. All this is type-safe and type-assisted.
 
-Also eingehen auf FXML/Scene Builder: http://devnet.jetbrains.com/message/5514691#5514691
+Now, not for nothing does JavaFX have support for FXML, and therefore GUI designer applications, as specifying layout code in this linear manner as illustrated above is obviously inconvenient. If you are happy with FXML and your GUI designer of choice then you at least have a good alternative for cases where you cannot resort to FXML or a GUI designer for one reasone or another. The question is if UI Builders in KotlinFX can make you as productive or more productive than using FXML and thus reduce your tooling requirements and development time. For though GUI designers have advantages they have disadvantages as well. For example, connecting the FXML file with the rest of the application is somewhat rigid and using a GUI designer can be finicky and may prevent the discovery of abstraction possibilities. With UI Builders you retain all the powerful (abstraction) abilities of Kotlin and you do not have context switches between Kotlin code, XML files and GUI designers.
 
 
 ## Extension Properties
