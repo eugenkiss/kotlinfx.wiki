@@ -5,9 +5,42 @@ Assuming you are already sold on Kotlin you are surely aware of its very good in
 
 ## UI Builders
 
-UI builders make it possible to define the layout of your GUI application in a hierarchical manner thereby improving the closeness of mapping between the structure of the code and the structure of the resulting GUI application. 
+UI builders make it possible to define the layout of your GUI application in a hierarchical manner thereby improving the closeness of mapping between the structure of the code and the structure of the resulting GUI application.
 
-Compare layout code of CRUD and provide screenshot.
+To give an example, let us say we want to specify the layout of the following GUI in code.
+
+[[https://raw.githubusercontent.com/wiki/eugenkiss/7guis/images/crud.png]]
+
+The relevant part of a solution in JavaFX would look something akin to:
+
+```java
+BorderPane root = new BorderPane();
+root.setPrefSize(400, 400);
+root.setPadding(new Insets(10));
+HBox top = new HBox(10, new Label("Filter prefix: "), prefix);
+top.setPadding(new Insets(0, 0, 10, 0));
+top.setAlignment(Pos.BASELINE_LEFT);
+root.setTop(top);
+root.setCenter(entries);
+GridPane right = new GridPane();
+right.setHgap(10);
+right.setVgap(10);
+right.setPadding(new Insets(0, 0, 0, 10));
+right.addRow(0, new Label("Name: "), name);
+right.addRow(1, new Label("Surname: "), surname);
+root.setRight(right);
+HBox bottom = new HBox(10, create, update, delete);
+bottom.setPadding(new Insets(10, 0, 0, 0));
+root.setBottom(bottom);
+```
+
+Notice the linear structure of the code and the repetition of identifiers. Compare it with the result in KotlinFX
+
+```kotlin
+TODO
+```
+
+Clearly, ...
 
 Also eingehen auf FXML/Scene Builder: http://devnet.jetbrains.com/message/5514691#5514691
 
