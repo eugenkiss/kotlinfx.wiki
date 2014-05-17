@@ -13,7 +13,7 @@ The main benefits of KotlinFX over pure Kotlin for JavaFX 8 are UI Builders, Ext
 * [[KotlinFX Binding Expressions|Why-KotlinFX#kotlinfx-binding-expressions]] are a more natural way to define JavaFX's binding expressions. 
 * **[[Kalium|Why-KotlinFX#kalium]]** is a reactive, more powerful and very convenient way to express functional dependencies between components as an alternative to binding expressions.
 
-[ScalaFX’s frontpage example](https://code.google.com/p/scalafx/#A_Programmer-Friendly_Object-Literal-Like_Syntax) looks as follows in KotlinFX:
+To give you a taste, here is [ScalaFX’s frontpage example](https://code.google.com/p/scalafx/#A_Programmer-Friendly_Object-Literal-Like_Syntax) in KotlinFX:
 
 ```kotlin
 class HelloWorld : Application() {
