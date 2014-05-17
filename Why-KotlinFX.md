@@ -124,7 +124,7 @@ Simply add `kotlinfx.properties.*` to your import declarations to use Extension 
 
 ## KotlinFX Binding Expressions
 
-KotlinFX binding expressions provide a more natural syntax for describing bindings between JavaFX properties. For example, let us say we wanted to bind the progress of a progress bar to a double property. In JavaFX the solution would look something as follow:
+KotlinFX Binding Expressions provide a more natural syntax for describing bindings between JavaFX properties. For example, let us say we wanted to bind the progress of a progress bar to a double property. In JavaFX the solution would look something as follow:
 
 ```java
 SimpleDoubleProperty elapsed = new SimpleDoubleProperty(0);
