@@ -28,7 +28,7 @@ for animations. KotlinFX should have this, too, if possible.
 
 ### Kalium Improvements
 
-TODO: Improve efficiency (Link Towards paper). Add Obs construct.
+Improve [implementation](http://www.guidosalvaneschi.com/attachments/papers/2014_Towards-Reactive-Programming-for-Object-Oriented-Applications_pdf.pdf). Add Obs construct like in [Scala.Rx](https://github.com/lihaoyi/scala.rx).
 
 
 ### Abbreviations for Observable Collections
