@@ -7,7 +7,7 @@ Assuming you are already sold on Kotlin you are surely aware of its very good in
 
 UI Builders make it possible to define the layout of your GUI application in a hierarchical manner thereby improving the closeness of mapping between the structure of the code and the structure of the resulting GUI application.
 
-To give an example, let us say we want to specify the layout of the following GUI in code.
+To give an example, let us say we want to specify the layout of the [following GUI](https://github.com/eugenkiss/7guis/wiki#crud) in code.
 
 [[https://raw.githubusercontent.com/wiki/eugenkiss/7guis/images/crud.png]]
 
