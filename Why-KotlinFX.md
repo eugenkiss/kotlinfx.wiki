@@ -86,12 +86,30 @@ In these cases, UI Builders, so to say, let you use a tailored constructor which
 A note on the relation of FXML, GUI designers and UI Builders:
 >Now, not for nothing does JavaFX have support for FXML, and therefore GUI designer applications, as specifying layout code in this linear manner as illustrated above is obviously inconvenient. If you are happy with FXML and your GUI designer of choice then you at least have a good alternative for cases where you cannot resort to FXML or a GUI designer for one reason or another. The question is if UI Builders in KotlinFX can make you as productive or more productive than using FXML and thus reduce your tooling requirements and development time. For though GUI designers have advantages they have disadvantages as well. For example, connecting the FXML file with the rest of the application is somewhat rigid and using a GUI designer can be finicky and may prevent the discovery of abstraction possibilities. With UI Builders you retain all the powerful (abstraction) abilities of Kotlin and you do not have context switches between Kotlin code, XML files and GUI designers.
 
+Simply add `kotlinfx.builders.*` to your import declarations to use UI Builders.
+
 
 ## Extension Properties
 
-Extension properties provide a field-like syntax for getters and setters of JavaFX classes. 
+Extension properties provide a field-like syntax for getters and setters of JavaFX classes. The advantage is easy to see. Instead of having to write the following to create an uneditable text field with a width of 50 and the initial string "0":
 
-Also mention abbreviations.
+```kotlin
+val count = TextField("0") { setEditable(false); setPrefWidth(50.0) }
+val text = count.getText()
+```
+
+you can write this:
+
+```kotlin
+val count = TextField("0") { editable = false; prefWidth = 50.0 }
+val text = count.text
+```
+
+Using Kotlin's extension properties rather than getters and setters leads to terser code without losing clarity and has better [role expressiveness](http://homepage.ntlworld.com/greenery/workStuff/Papers/AVI2000.PDF) since setting a value syntactically differs from getting a value.
+
+In addition, KotlinFX provides abbreviations for JavaFX properties. For instance, instead of writing `val text = textField.textProperty().getValue()` you may write `val text = textField.textp.v`.
+
+Simply add `kotlinfx.properties.*` to your import declarations to use Extension Properties and `kotlinfx.abbreviations.*` for the abbreviations.
 
 
 ## KotlinFX Binding Expressions
