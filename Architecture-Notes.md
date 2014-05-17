@@ -10,7 +10,8 @@ On this page I give an overview on the architecture of KotlinFX, decisions that 
 ```kotlin
 public fun Button(
 text: String = "", 
-f: javafx.scene.control.Button.() -> Unit = {}): javafx.scene.control.Button {
+f: javafx.scene.control.Button.() -> Unit = {}): javafx.scene.control.Button 
+{
     val button = javafx.scene.control.Button(text)
     button.f()
     return button
@@ -94,7 +95,7 @@ In ScalaFX `pane.padding` is equivalent to `pane.paddingProperty()` and `pane.pa
 In the meantime, JavaFX properties in KotlinFX can be used as follows.
 
 ```kotlin
-val insets = pane.paddingP.v
+val insets = pane.paddingp.v
 ```
 
 
@@ -102,134 +103,50 @@ val insets = pane.paddingP.v
 
   [bindings-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/bindings
 
-TODO: say Kotlin operator kinda limited that's why not possible to use == >= etc. If you want you need Kalium
-
-TODO: Due to http://youtrack.jetbrains.com/issue/KT-1686 when (if_) expression kinda limited. Use Kalium.
-
-[KotlinFX bindings][bindings-code] provide a more natural syntax for describing bindings between JavaFX properties. For illustration, “overloading” the division operator on `DoubleExpression` as follows
+[KotlinFX bindings][bindings-code] provide a more natural syntax for describing bindings between JavaFX properties by using [Kotlin's operator overloading](http://confluence.jetbrains.com/display/Kotlin/Operator+overloading). For illustration, overloading the addition operator for `NumberExpression` as follows:
 
 ```kotlin
-fun DoubleExpression.div(other: ObservableNumberValue): DoubleBinding =
-    this.divide(other)!!
+fun javafx.beans.binding.NumberExpression.plus(other: Int): javafx.beans.binding.NumberBinding =
+    this.add(other)!!
 ```
 
-allows defining a binding the following way.
+allows defining a binding the following way:
 
 ```kotlin
-progressBar.progressP bind (elapsed / slider.valueP)
+val num1 = SimpleIntegerProperty(1)
+val num2 = SimpleIntegerProperty(2)
+val sum = num1 + num2
 ```
 
-The example above used Kotlin's feature of omitting the dot and parantheses on a binary function call. The reason why the parantheses are not actually omitted in the example above is that otherwise the definition would be parsed incorrectly, namely as `progressBar.progressP.bind(elapsed) / slider.valueP` which clearly makes no sense. It would be cool if when using this feature the binding power of the called function would be lower so that it would be possible to simply write `progressBar.progressP bind elapsed / slider.valueP`. It works this way in ScalaFX with the `<==` operator. There are other limitations of KotlinFX bindings compared to ScalaFX bindings but KotlinFX bindings are still better than the verbose and non-native way of describing bindings in pure JavaFX.
+As Kotlin's operator overloading is kind of limited it is not possible to provide overridden equality or comparison operators. Also, due to [KT-1686](http://youtrack.jetbrains.com/issue/KT-1686) it is currently not possible to have a complete alternative to ternary When binding expressions.
 
 
 ## Kalium
 
   [kalium-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/kalium
 
-TODO: Kalium is experimental. Uses the naive approach of on-demand recomputation (link Towards paper), but okay as initial aim us usability experimentation (also no obs construct yet). Explain the implementation. Also V and K. See [[Kalium TODO|TODO#kalium-improvements]] for further improvements to be done.
+Inspired by [Scala.Rx](https://github.com/lihaoyi/scala.rx) and some [very](http://www.stg.tu-darmstadt.de/media/st/research/rescala_folder/REScala-Bridging-The-Gap-Between-Object-Oriented-And-Functional-Style-In-Reactive-Applications.pdf) [interesting](http://infoscience.epfl.ch/record/176887/files/DeprecatingObservers2012.pdf) [papers](ftp://progftp.vub.ac.be/tech_report/2012/vub-soft-tr-12-13.pdf) [Kalium][kalium-code] came into existence to improve the way functional dependencies can be expressed in KotlinFX.
 
-[Kalium][kalium-code] is a reactive way to define functional dependencies in KotlinFX.
+Kalium is still experimental but from a purely semantic point of view it should work alright. The [current implementation][kalium-code], however, is naive and not very efficient — it uses [on-demand recomputation](http://www.guidosalvaneschi.com/attachments/papers/2014_Towards-Reactive-Programming-for-Object-Oriented-Applications_pdf.pdf). 
 
-To understand the motivation let's consider the following [Flight Booker GUI example](https://github.com/eugenkiss/7guis/wiki#flight-booker).
-In Swing all you had were callbacks which are an unsatisfying solution to encode functional dependencies between components due to their inversion of control and verbosity. See for yourself with [the solution to the Flight Booker task in Java7/Swing](https://github.com/eugenkiss/7guis/blob/master/Java7-Swing/src/sevenguis/flightbooker/FlightBooker.java).
-It turns out that data-binding is a good idea to solve these kinds of issues. Not for nothing did JavaFX introduce this feature. The solution can be found [here](https://github.com/eugenkiss/7guis/blob/master/Java8-JavaFX/src/sevenguis/flightbooker/FlightBooker.java). For illustration, here's an excerpt of the relevant part:
+There is a usability deficit due to the [inability to have different getter and setter types for Kotlin properties](http://youtrack.jetbrains.com/issue/KT-4970). It is very easy to forget to use `()` and then not having the reactive expression automatically update because e.g. `flightType.value` and `flightType.value()` return the same type. If `flightType.value` returned a JavaFX property instead (like it's done in ScalaFX) in most cases the compiler would complain if you forgot the `()`. A clear usability advantage. I tried making `flightType.value` return the corresponding JavaFX property but then you lose convenience on other ends as setting a value must be done with a setter which leads to, for example, ugly builder code.
 
-```java
-returnDate.disableProperty().bind(flightType.valueProperty().isEqualTo("one-way flight"));
-startDate.textProperty().addListener((v, o, n) ->
-        startDate.setStyle(isDateString(n) ? "" : "-fx-background-color: lightcoral"));
-returnDate.textProperty().addListener((v, o, n) ->
-        returnDate.setStyle(isDateString(n) ? "" : "-fx-background-color: lightcoral"));
-ChangeListener bookEnabledAction = (v, o, n) -> {
-    switch (flightType.getValue()) {
-    case "one-way flight": book.setDisable(!isDateString(startDate.getText()));
-    case "return flight":  book.setDisable(
-            !isDateString(startDate.getText()) ||
-            !isDateString(returnDate.getText()) ||
-            stringToDate(startDate.getText()).compareTo(stringToDate(returnDate.getText())) > 0);
-    }
-};
-flightType.valueProperty().addListener(bookEnabledAction);
-startDate.textProperty().addListener(bookEnabledAction);
-returnDate.textProperty().addListener(bookEnabledAction);
-flightType.setValue("one-way flight");
-```
-
-The first line is great. This is what we want albeit there's a need for a non-native “sublanguage” for bindings. However, the standard bindings support does not bring us very far as the rest of the lines still use callbacks. We could in principle create new custom properties and bindings for this task but that would involve a lot of (boilerplate) code. The [KotlinFX version before Kalium](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/flightbooker/FlightBooker.kt) is essentially the same .
-
-Having been inspired by [Scala.Rx](https://github.com/lihaoyi/scala.rx) — you should check it out it's very good — and some [very](http://www.stg.tu-darmstadt.de/media/st/research/rescala_folder/REScala-Bridging-The-Gap-Between-Object-Oriented-And-Functional-Style-In-Reactive-Applications.pdf) [interesting](http://infoscience.epfl.ch/record/176887/files/DeprecatingObservers2012.pdf) [papers](ftp://progftp.vub.ac.be/tech_report/2012/vub-soft-tr-12-13.pdf) I set out to improve the way functional dependencies can be expressed in KotlinFX. So with Kalium [this is what we achieve now](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/flightbooker/FlightBookerKalium.kt):
-
-```kotlin
-returnDate.disable { flightType.value() == "one-way flight" }
-startDate.style  { if (startDate.text().isDate)  "" else "-fx-background-color: lightcoral" }
-returnDate.style { if (returnDate.text().isDate) "" else "-fx-background-color: lightcoral" }
-book.disable {
-    when (flightType.value()) {
-        "one-way flight" -> !startDate.text().isDate
-        else             -> !startDate.text().isDate || !returnDate.text().isDate
-                            || startDate.text().asDate.compareTo(returnDate.text().asDate) > 0
-    }
-}
-```
-
-Notice the non-inverted and native-looking way these functional dependencies are expressed. You don't have to use a sublanguage. You use all the familiar control structures and it still magically works. The only thing you have to be aware of is using `()` for properties you want to have a dependency on.
-
-Another example is the [Timer task](https://github.com/eugenkiss/7guis/wiki#timer) where the [relevant part goes from](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/timer/Timer.kt)
-
-```kotlin
-val elapsed = SimpleDoubleProperty(0.0)
-progress.progressP bind (elapsed / slider.valueP)
-elapsed.addListener { (v,o,n) ->
-    numericProgress.text = formatElapsed(n!!.toInt()) }
-reset.setOnAction { elapsed.v = 0.0 }
-```
-
-[to](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/timer/TimerKalium.kt)
-
-```kotlin
-val elapsed = V(0.0)
-progress.progress { elapsed() / slider.value() }
-numericProgress.text { formatElapsed(elapsed()) }
-reset.setOnAction { elapsed u 0.0 }
-```
-
-It would be really really great if I could write `elapsed() = 0.0` like in Scala.Rx instead of `elapsed u 0.0` (which of course means `elapsed.updateTo(0.0)`).
-
-Yet another example is the [Temperature Converter task](https://github.com/eugenkiss/7guis/wiki#temperature-converter) where the [relevant part goes from](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/temperature/Temperature.kt)
-
-```kotlin
-celsius.textP.bindBidirectional(fahrenheit.textP, object : StringConverter<String>() {
-    override fun fromString(c: String?): String? =
-        if (isNumeric(c!!)) cToF(c) else fahrenheit.text
-    override fun toString(f: String?): String? =
-        if (isNumeric(f!!)) fToC(f) else celsius.text
-})
-```
-
-[to](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/temperature/TemperatureKalium.kt)
-
-```kotlin
-celsius.text { if (isNumeric(fahrenheit.text())) fToC(fahrenheit.text()) else celsius.text }
-fahrenheit.text { if (isNumeric(celsius.text())) cToF(celsius.text()) else fahrenheit.text }
-```
-
-We see that JavaFX has a special case binding construct for bidirectional dataflow whereas in Kalium it just works™.
-
-The [current implementation][kalium-code] is naive and can surely be improved drastically — suggestions are welcome. It's also incomplete, that is I again only implemented as much as is needed to make the few examples look good. That said, I'm foremost interested in the usability aspects of such a reactive API and how to integrate it well with existing toolkits like for instance JavaFX via KotlinFX — suggestions are welcome as well. There are *a lot* more things to work on. E.g., making a reusable library out of Kalium with combinators and stuff in the same vein as Scala.Rx (hard), creating more examples to discover the limitations and further potential improvements of the current API, incorporating the many more ideas from the aforementioned papers, increasing efficiency and so on.
-
-I have to nag at the [getter-setter-type-properties issue](http://youtrack.jetbrains.com/issue/KT-4970) again :). It is very easy to forget to use `()` and then not having the reactive expression automatically update because e.g. `flightType.value` and `flightType.value()` return the same type. If `flightType.value` returned a JavaFX property instead (like it's done in ScalaFX) in most cases the compiler would complain if you forgot the `()`. A clear usability advantage. I tried making `flightType.value` return the corresponding JavaFX property but then you lose convenience on other ends as setting a value must be done with a setter which leads to, for example, ugly builder code.
+TODO: Explain implementation.
 
 
 ## Code Generation
 
-TODO
+  [gen-code]: https://github.com/eugenkiss/kotlinfx/tree/master/src/main/kotlin
+
+Kalium extensions for JavaFX properties, KotlinFX Extension Properties and abbreviations are generated using a reflection-based approach by the [following scripts](https://github.com/eugenkiss/kotlinfx/tree/master/src/main/kotlin). 
+
 
 
 ## Demos
 
   [kotlinfx-demos]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-demos/src/main/kotlin
 
-For the [kotlinfx-demos] subproject I don't want to have too many examples. 
+For the [kotlinfx-demos] subproject I don't want to have *too* many examples. 
 I want to keep the subproject clear and succinct. As KotlinFX is a layer on top of JavaFX that
 is not too alien from JavaFX it is often obious how a particular JavaFX example would
 look in KotlinFX so it does not make sense to have a lot of examples just because. 
