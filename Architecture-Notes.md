@@ -125,9 +125,7 @@ As Kotlin's operator overloading is kind of limited it is not possible to provid
 
   [kalium-code]: https://github.com/eugenkiss/kotlinfx/tree/master/kotlinfx-core/src/main/kotlin/kotlinfx/kalium
 
-Inspired by [Scala.Rx](https://github.com/lihaoyi/scala.rx) and some [very](http://www.stg.tu-darmstadt.de/media/st/research/rescala_folder/REScala-Bridging-The-Gap-Between-Object-Oriented-And-Functional-Style-In-Reactive-Applications.pdf) [interesting](http://infoscience.epfl.ch/record/176887/files/DeprecatingObservers2012.pdf) [papers](ftp://progftp.vub.ac.be/tech_report/2012/vub-soft-tr-12-13.pdf) [Kalium][kalium-code] came into existence to improve the way functional dependencies can be expressed in KotlinFX.
-
-Kalium is still experimental but from a purely semantic point of view it should work alright. The [current implementation][kalium-code], however, is naive and not very efficient — it uses [on-demand recomputation](http://www.guidosalvaneschi.com/attachments/papers/2014_Towards-Reactive-Programming-for-Object-Oriented-Applications_pdf.pdf). 
+Inspired by [Scala.Rx](https://github.com/lihaoyi/scala.rx) and some [very](http://www.stg.tu-darmstadt.de/media/st/research/rescala_folder/REScala-Bridging-The-Gap-Between-Object-Oriented-And-Functional-Style-In-Reactive-Applications.pdf) [interesting](http://infoscience.epfl.ch/record/176887/files/DeprecatingObservers2012.pdf) [papers](ftp://progftp.vub.ac.be/tech_report/2012/vub-soft-tr-12-13.pdf) [Kalium][kalium-code] came into existence to improve the way functional dependencies can be expressed in KotlinFX. Kalium is still experimental but from a purely semantic point of view it should work alright. The [current implementation][kalium-code], however, is naive and not very efficient — it uses [on-demand recomputation](http://www.guidosalvaneschi.com/attachments/papers/2014_Towards-Reactive-Programming-for-Object-Oriented-Applications_pdf.pdf). 
 
 There is a usability deficit due to the [inability to have different getter and setter types for Kotlin properties](http://youtrack.jetbrains.com/issue/KT-4970). It is very easy to forget to use `()` and then not having the reactive expression automatically update because e.g. `flightType.value` and `flightType.value()` return the same type. If `flightType.value` returned a JavaFX property instead (like it's done in ScalaFX) in most cases the compiler would complain if you forgot the `()`. A clear usability advantage. I tried making `flightType.value` return the corresponding JavaFX property but then you lose convenience on other ends as setting a value must be done with a setter which leads to, for example, ugly builder code.
 
@@ -140,7 +138,7 @@ TODO: Explain implementation.
 
 Kalium extensions for JavaFX properties, KotlinFX Extension Properties and abbreviations are generated using a reflection-based approach by the [following scripts](https://github.com/eugenkiss/kotlinfx/tree/master/src/main/kotlin). 
 
-
+A minor problem with the reflection-based approach is that the (generic) types one gets are sometimes wrong or mangled so one needs to have some special case conditions in the code generation script. Fortunately, these cases are few and often a wrong pattern is consistently wrong so that onw essentially only needs one special condition to cover many wrong cases.
 
 ## Demos
 
