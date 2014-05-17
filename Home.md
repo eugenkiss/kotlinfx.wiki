@@ -36,18 +36,18 @@ class HelloWorld : Application() {
 }
 ```
 
+The result looks as follows:
+
+[[scalafx.png]]
+
 The [kotlinfx-demos] subproject has many more examples.
 
-Still not convinced? Then you should read [[Why KotlinFX]]!
-
-You want to kontribute? That's great! The [[Architecture Notes]] and [[TODO]] page should help you get started. In any case, feel free to contact me.
+Still not convinced? Then you should read [[Why KotlinFX]]! You want to kontribute? That's great! The [[Architecture Notes]] and [[TODO]] page should help you get started. In any case, feel free to contact me.
 
 
 ## Usage Instructions
 
-Snapshots of the library are irregularly published to the following Maven repository: <http://eugenkiss.github.io/kotlinfx/repository/>.
-
-That means, you can add the following to the `build.gradle` of your Gradle based Kotlin project to use KotlinFX:
+Snapshots of the library are irregularly published to the following Maven repository: <http://eugenkiss.github.io/kotlinfx/repository/>. That means, you can add the following to the `build.gradle` of your Gradle based Kotlin project to use KotlinFX:
 
 ```groovy
 repositories {
@@ -60,6 +60,4 @@ dependencies {
 }
 ```
 
-The instructions for Maven are similar.
-
-You can also simply download the jar file from the URL above and use it the classical way.  
+The instructions for Maven are similar. You can also simply download the jar file from the URL above and use it the classical way.  
