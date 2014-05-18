@@ -91,7 +91,7 @@ Simply add `kotlinfx.builders.*` to your import declarations to use UI Builders.
 
 ## Extension Properties
 
-Extension properties provide a field-like syntax for getters and setters of JavaFX classes. The advantage is easy to see. Instead of having to write the following to create an uneditable text field with a width of 50 and the initial string "0":
+Extension Properties provide a field-like syntax for getters and setters of JavaFX classes. The advantage is easy to see. Instead of having to write the following to create an uneditable text field with a width of 50 and the initial string "0":
 
 ```kotlin
 val count = TextField("0") { setEditable(false); setPrefWidth(50.0) }
