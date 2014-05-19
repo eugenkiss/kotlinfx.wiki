@@ -124,7 +124,7 @@ Simply add `kotlinfx.properties.*` to your import declarations to use Extension 
 
 ## KotlinFX Binding Expressions
 
-KotlinFX Binding Expressions provide a more natural syntax for describing bindings between JavaFX properties. For example, let us say we wanted to bind the progress of a progress bar to a double property. In JavaFX the solution would look something as follow:
+KotlinFX Binding Expressions provide a more natural syntax for describing bindings between JavaFX properties. For example, let us say we wanted to bind the progress of a progress bar to a double property. In JavaFX the solution would look something as follows:
 
 ```java
 SimpleDoubleProperty elapsed = new SimpleDoubleProperty(0);
@@ -177,10 +177,12 @@ returnDate.disable { flightType.value() == "one-way flight" }
 startDate.style  { if (startDate.text().isDate)  "" else "-fx-background-color: lightcoral" }
 returnDate.style { if (returnDate.text().isDate) "" else "-fx-background-color: lightcoral" }
 book.disable {
-    when (flightType.value()) {
-        "one-way flight" -> !startDate.text().isDate
-        else             -> !startDate.text().isDate || !returnDate.text().isDate
-                            || startDate.text().asDate.compareTo(returnDate.text().asDate) > 0
+    if (flightType.value() == "one-way flight") {
+        !startDate.text().isDate
+    } else {
+        !startDate.text().isDate || 
+        !returnDate.text().isDate ||
+        startDate.text().asDate.compareTo(returnDate.text().asDate) > 0
     }
 }
 ```
