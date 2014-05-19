@@ -151,26 +151,24 @@ It turns out that data-binding is a good idea to solve these kinds of issues. No
 
 ```java
 returnDate.disableProperty().bind(flightType.valueProperty().isEqualTo("one-way flight"));
-startDate.textProperty().addListener((v, o, n) ->
-        startDate.setStyle(isDateString(n) ? "" : "-fx-background-color: lightcoral"));
-returnDate.textProperty().addListener((v, o, n) ->
-        returnDate.setStyle(isDateString(n) ? "" : "-fx-background-color: lightcoral"));
-ChangeListener bookEnabledAction = (v, o, n) -> {
-    switch (flightType.getValue()) {
-    case "one-way flight": book.setDisable(!isDateString(startDate.getText()));
-    case "return flight":  book.setDisable(
-            !isDateString(startDate.getText()) ||
-            !isDateString(returnDate.getText()) ||
-            stringToDate(startDate.getText()).compareTo(stringToDate(returnDate.getText())) > 0);
+startDate.styleProperty().bind(Bindings.createStringBinding(() ->
+    isDateString(startDate.getText()) ? "" : "-fx-background-color: lightcoral"
+, startDate.textProperty()));
+returnDate.styleProperty().bind(Bindings.createStringBinding(() ->
+    isDateString(returnDate.getText()) ? "" : "-fx-background-color: lightcoral"
+, returnDate.textProperty()));
+book.disableProperty().bind(Bindings.createBooleanBinding(() -> {
+    if (flightType.getValue().equals("one-way flight")) {
+        return !isDateString(startDate.getText());
+    } else {
+        return !isDateString(startDate.getText()) ||
+               !isDateString(returnDate.getText()) ||
+               stringToDate(startDate.getText()).compareTo(stringToDate(returnDate.getText())) > 0;
     }
-};
-flightType.valueProperty().addListener(bookEnabledAction);
-startDate.textProperty().addListener(bookEnabledAction);
-returnDate.textProperty().addListener(bookEnabledAction);
-flightType.setValue("one-way flight");
+}, flightType.valueProperty(), startDate.textProperty(), returnDate.textProperty()));
 ```
 
-The first line is great. This is what we want albeit there's a need for a non-native “sublanguage” for bindings. However, the standard bindings support does not bring us very far as the rest of the lines still use callbacks. We could in principle create new custom properties and bindings for this task but that would involve a lot of extra (boilerplate) code. The [KotlinFX version without Kalium](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/flightbooker/FlightBooker.kt) is essentially the same .
+This is what we want albeit there's a need for a non-native “sublanguage” for bindings which is relatively verbose. The [KotlinFX version without Kalium](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/flightbooker/FlightBooker.kt) is essentially the same .
 
 Inspired by [Scala.Rx](https://github.com/lihaoyi/scala.rx) and some [very](http://www.stg.tu-darmstadt.de/media/st/research/rescala_folder/REScala-Bridging-The-Gap-Between-Object-Oriented-And-Functional-Style-In-Reactive-Applications.pdf) [interesting](http://infoscience.epfl.ch/record/176887/files/DeprecatingObservers2012.pdf) [papers](ftp://progftp.vub.ac.be/tech_report/2012/vub-soft-tr-12-13.pdf) Kalium came into existence to improve the way functional dependencies can be expressed in KotlinFX. So with Kalium [this is what can be achieved](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/flightbooker/FlightBookerKalium.kt):
 
@@ -187,7 +185,7 @@ book.disable {
 }
 ```
 
-Notice the non-inverted and native-looking way these functional dependencies are expressed. You don't have to use a sublanguage. You use all the familiar control structures and everything magically works. The only thing to be aware of is using `()` for properties that the expression should depend on.
+Notice the terse, clear and native-looking way these functional dependencies are expressed. You don't have to use a sublanguage. The only thing to be aware of is using `()` for properties that the expression should depend on.
 
 Another example is the [Timer case study](https://github.com/eugenkiss/7guis/wiki#timer) where the [relevant part goes from](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/timer/Timer.kt)
 
