@@ -187,45 +187,6 @@ book.disable {
 
 Notice the terse, clear and native-looking way these functional dependencies are expressed. You don't have to use a sublanguage. The only thing to be aware of is using `()` for properties that the expression should depend on.
 
-Another example is the [Timer case study](https://github.com/eugenkiss/7guis/wiki#timer) where the [relevant part goes from](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/timer/Timer.kt)
-
-```kotlin
-val elapsed = SimpleDoubleProperty(0.0)
-progress.progressP bind (elapsed / slider.valueP)
-elapsed.addListener { (v,o,n) ->
-    numericProgress.text = formatElapsed(n!!.toInt()) }
-reset.setOnAction { elapsed.v = 0.0 }
-```
-
-[to](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/timer/TimerKalium.kt)
-
-```kotlin
-val elapsed = V(0.0)
-progress.progress { elapsed() / slider.value() }
-numericProgress.text { formatElapsed(elapsed()) }
-reset.setOnAction { elapsed u 0.0 }
-```
-
-Yet another example is the [Temperature Converter case study](https://github.com/eugenkiss/7guis/wiki#temperature-converter) where the [relevant part goes from](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/temperature/Temperature.kt)
-
-```kotlin
-celsius.textP.bindBidirectional(fahrenheit.textP, object : StringConverter<String>() {
-    override fun fromString(c: String?): String? =
-        if (isNumeric(c!!)) cToF(c) else fahrenheit.text
-    override fun toString(f: String?): String? =
-        if (isNumeric(f!!)) fToC(f) else celsius.text
-})
-```
-
-[to](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/temperature/TemperatureKalium.kt)
-
-```kotlin
-celsius.text { if (isNumeric(fahrenheit.text())) fToC(fahrenheit.text()) else celsius.text }
-fahrenheit.text { if (isNumeric(celsius.text())) cToF(celsius.text()) else fahrenheit.text }
-```
-
-We see that JavaFX has a special case binding construct for bidirectional dataflow whereas in Kalium it just works without special constructs.
-
 Simply add `kotlinfx.kalium.*` to your import declarations to use Kalium. 
 
 <sub>Please note that Kalium is still experimental. Mainly, the current implementation is not efficient. However, for expressing functional dependencies like in the examples above Kalium is fast enough so in these cases you should use Kalium as an alternative for binding expressions simply because of Kalium's better abstraction capabilities and usability in terms of notational aspects.</sub>
