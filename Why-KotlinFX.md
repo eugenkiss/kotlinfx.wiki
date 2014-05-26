@@ -187,7 +187,7 @@ book.disable {
 }
 ```
 
-Notice the terse, clear and native-looking way these functional dependencies are expressed. You don't have to use a sublanguage. The only thing to be aware of is using `()` for properties that the expression should depend on.
+Notice the terse, clear and native-looking way these functional dependencies are expressed. You don't have to use a sublanguage. You also don't have to repeat dependencies. The only thing to be aware of is using `()` for properties that the expression should depend on.
 
 Simply add `kotlinfx.kalium.*` to your import declarations to use Kalium. 
 
