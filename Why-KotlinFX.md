@@ -168,7 +168,7 @@ book.disableProperty().bind(Bindings.createBooleanBinding(() -> {
 }, flightType.valueProperty(), startDate.textProperty(), returnDate.textProperty()));
 ```
 
-This is what we want albeit there's a need for a non-native “sublanguage” for bindings which is relatively verbose. The [KotlinFX version without Kalium](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/flightbooker/FlightBooker.kt) is essentially the same .
+This is what we want albeit there's a need for a non-native “sublanguage” for bindings which is relatively verbose. The [KotlinFX version without Kalium](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/flightbooker/FlightBooker.kt) is essentially the same.
 
 Inspired by [Scala.Rx](https://github.com/lihaoyi/scala.rx) and some [very](http://www.stg.tu-darmstadt.de/media/st/research/rescala_folder/REScala-Bridging-The-Gap-Between-Object-Oriented-And-Functional-Style-In-Reactive-Applications.pdf) [interesting](http://infoscience.epfl.ch/record/176887/files/DeprecatingObservers2012.pdf) [papers](ftp://progftp.vub.ac.be/tech_report/2012/vub-soft-tr-12-13.pdf) Kalium came into existence to improve the way functional dependencies can be expressed in KotlinFX. So with Kalium [this is what can be achieved](https://github.com/eugenkiss/kotlinfx/blob/master/kotlinfx-demos/src/main/kotlin/sevenguis/flightbooker/FlightBookerKalium.kt):
 
