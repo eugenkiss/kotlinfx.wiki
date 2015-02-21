@@ -1,3 +1,5 @@
+**Status Update**: [I](https://github.com/eugenkiss) do not currently intend to develop KotlinFX further myself. As it stands, it is a working Proof-of-Concept and can be refined with a little more work to become fully operational.
+
 # KotlinFX
 
   [JavaFX 8]: http://www.oracle.com/technetwork/java/javase/overview/javafx-overview-2158620.html
