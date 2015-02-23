@@ -1,4 +1,4 @@
-**Status Update**: [I](https://github.com/eugenkiss) do not currently intend to develop KotlinFX further myself. As it stands, it is a working Proof-of-Concept and can be refined with a little more work to become fully operational.
+**Status Update**: [I](https://github.com/eugenkiss) do not currently intend to develop KotlinFX further myself. As it stands, it is a working Proof-of-Concept and can be refined with a little more work to become fully operational. I'm open to pull requests, of course.
 
 # KotlinFX
 
